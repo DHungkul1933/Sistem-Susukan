@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informasi Dusun - Susukan Girang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --glass-white: rgba(255, 255, 255, 0.95);
+            --bg-body: #0f172a;
+            --hero-overlay: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.9));
+        }
+
+        body { 
+            background-color: var(--bg-body); 
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,15%,1) 0, transparent 50%);
+            background-attachment: fixed;
+            font-family: 'Inter', sans-serif; 
+            color: #f8fafc; 
+            overflow-x: hidden; 
+        }
+
+        .navbar {
+            background: rgba(15, 23, 42, 0.8) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar-brand span { 
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800; 
+        }
+
+        .hero-section { 
+            padding: 220px 0 250px 0; 
+            text-align: center; 
+            /* Mengambil gambar desa.jpg dari folder public/assets/images/ */
+            background: var(--hero-overlay), url('../../../public/assets/images/desa.jpg'); 
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat;
+            background-attachment: fixed; 
+            border-bottom-left-radius: 50px; 
+            border-bottom-right-radius: 50px; 
+            position: relative; 
+        }
+
+        .glass-card { 
+            background: var(--glass-white); 
+            border-radius: 30px; 
+            padding: 40px; 
+            color: #1e293b; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: none;
+        }
+
+        .img-kegiatan { 
+            width: 100%; 
+            height: 400px; 
+            object-fit: cover; 
+            border-radius: 24px; 
+            transition: transform 0.5s;
+        }
+
+        .gallery-item { 
+            position: relative; 
+            border-radius: 20px; 
+            overflow: hidden; 
+            height: 250px; 
+            border: 4px solid white; 
+            cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        .gallery-img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 20px;
+            transition: 0.4s;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .gallery-item:hover .gallery-overlay { bottom: 0; }
+        .gallery-item:hover .gallery-img { transform: scale(1.1); }
+
+        .geo-card { 
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            transition: 0.3s; 
+            border: 1px solid #e2e8f0; 
+            color: #1e293b;
+            text-align: center;
+        }
+        
+        .geo-card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            border-color: #6366f1;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .badge-indigo { background: #eef2ff; color: #4f46e5; border: 1px solid #e0e7ff; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="Home.html">
+            <img src="../../../public/assets/images/logo.png" alt="Logo" width="35" height="35" class="me-2 rounded-circle border border-light" onerror="this.src='https://ui-avatars.com/api/?name=SG&background=6366f1&color=fff'">
+            <span>SUSUKAN GIRANG</span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="Home.html">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="keluhan.html">Keluhan</a></li>
+                <li class="nav-item"><a class="nav-link active fw-bold text-primary" href="Informasi.html">Informasi</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<header class="hero-section">
+    <div class="container reveal active">
+        <h1 class="fw-800 display-4 text-white">Profil Dusun Susukan Girang</h1>
+        <p class="fs-5 text-white-50">Harmonisasi Lingkungan dan Transparansi Layanan Publik</p>
+    </div>
+</header>
+
+<section class="pb-5">
+    <div class="container">
+        <div class="glass-card mb-5 reveal">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="badge badge-indigo mb-3 px-3 py-2 rounded-pill">Tentang Dusun</span>
+                    <h2 class="fw-800 mb-4 text-dark">Harmoni dalam Keragaman</h2>
+                    <p class="text-secondary fs-6 lh-lg" id="desc-text">Memuat deskripsi profil dusun...</p>
+                    <div class="row mt-5">
+                        <div class="col-6">
+                            <h5 class="fw-bold mb-3 text-primary"><i class="fa-solid fa-eye me-2"></i>Visi</h5>
+                            <p class="small text-muted" id="visi-text">...</p>
+                        </div>
+                        <div class="col-6 border-start ps-4">
+                            <h5 class="fw-bold mb-3 text-primary"><i class="fa-solid fa-bullseye me-2"></i>Misi</h5>
+                            <p class="small text-muted" id="misi-text">...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img id="img-kegiatan-utama" src="https://images.unsplash.com/photo-1516001511917-f50394334f19?auto=format&fit=crop&w=800&q=80" class="img-kegiatan shadow-lg">
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5 reveal">
+            <div class="col-md-3"><div class="geo-card shadow-sm"><h6><i class="fa-solid fa-compass text-primary mb-2 d-block"></i> Batas Utara</h6><p class="fw-bold mb-0 text-dark" id="b-utara">...</p></div></div>
+            <div class="col-md-3"><div class="geo-card shadow-sm"><h6><i class="fa-solid fa-location-arrow text-primary mb-2 d-block"></i> Batas Selatan</h6><p class="fw-bold mb-0 text-dark" id="b-selatan">...</p></div></div>
+            <div class="col-md-3"><div class="geo-card shadow-sm"><h6><i class="fa-solid fa-mountain-sun text-primary mb-2 d-block"></i> Topografi</h6><p class="fw-bold mb-0 text-dark" id="topografi">...</p></div></div>
+            <div class="col-md-3"><div class="geo-card shadow-sm"><h6><i class="fa-solid fa-vector-square text-primary mb-2 d-block"></i> Luas Wilayah</h6><p class="fw-bold mb-0 text-dark" id="luas">...</p></div></div>
+        </div>
+
+        <div class="glass-card mb-5 reveal" id="galeri-section">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <h4 class="fw-800 mb-0 text-dark">Galeri Kegiatan</h4>
+                <div class="d-flex gap-2">
+                    <span id="page-indicator" class="badge bg-primary rounded-pill py-2 px-3">Hal 1</span>
+                </div>
+            </div>
+            <div class="row g-4" id="galeri-container"></div>
+            <nav class="mt-5">
+                <ul class="pagination justify-content-center gap-2" id="pagination-list"></ul>
+            </nav>
+        </div>
+
+        <div class="glass-card mb-5 reveal">
+            <h4 class="fw-800 mb-4 text-dark"><i class="fa-solid fa-map-location-dot me-2"></i>Lokasi Wilayah</h4>
+            <div class="rounded-4 overflow-hidden shadow-sm border">
+                <iframe id="map-iframe" src="" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="py-5 text-center mt-5">
+    <p class="small text-light opacity-50 mb-0">© 2026 Dusun Susukan Girang • Sistem Informasi Desa</p>
+</footer>
+
+<script>
+    const API_URL = '../../../public/api.php';
+    
+    const ASSETS_PATH = '../../../public/assets/images/kegiatan/';
+
+    async function loadProfil() {
+        try {
+            const response = await fetch(`${API_URL}?action=get_profil`);
+            const res = await response.json();
+            
+            if (res.status === 'success') {
+                const data = res.data;
+                document.getElementById('desc-text').innerText = data.deskripsi || "Informasi deskripsi belum diperbarui.";
+                document.getElementById('visi-text').innerText = data.visi || "-";
+                document.getElementById('misi-text').innerText = data.misi || "-";
+                document.getElementById('b-utara').innerText = data.batas_utara || "-";
+                document.getElementById('b-selatan').innerText = data.batas_selatan || "-";
+                document.getElementById('topografi').innerText = data.topografi || "-";
+                document.getElementById('luas').innerText = data.luas_wilayah || "-";
+                
+                if(data.link_maps) document.getElementById('map-iframe').src = data.link_maps;
+                if(data.foto_kegiatan) {
+                    document.getElementById('img-kegiatan-utama').src = ASSETS_PATH + data.foto_kegiatan;
+                }
+            }
+        } catch (error) { 
+            console.error("Gagal memuat profil:", error);
+        }
+    }
+
+    async function loadGaleri(page = 1) {
+        try {
+            const response = await fetch(`${API_URL}?action=get_galeri&page=${page}&limit=6`);
+            const res = await response.json();
+            
+            const container = document.getElementById('galeri-container');
+            container.innerHTML = ''; 
+
+            if (res.data && res.data.length > 0) {
+                res.data.forEach(item => {
+                    const imgFullUrl = ASSETS_PATH + item.nama_foto;
+                    
+                    container.innerHTML += `
+                        <div class="col-md-4">
+                            <div class="gallery-item shadow-sm">
+                                <img src="${imgFullUrl}" class="gallery-img" 
+                                     onerror="this.src='https://images.unsplash.com/photo-1516001511917-f50394334f19?w=400'">
+                                <div class="gallery-overlay">
+                                    <span class="text-white fw-bold">${item.judul}</span>
+                                </div>
+                            </div>
+                        </div>`;
+                });
+                renderPagination(res.pagination);
+                document.getElementById('page-indicator').innerText = `Hal ${res.pagination.current_page} / ${res.pagination.total_pages}`;
+            } else {
+                container.innerHTML = '<div class="col-12 text-center py-5 text-muted">Belum ada dokumentasi kegiatan.</div>';
+            }
+        } catch (error) { console.error("Gagal memuat galeri:", error); }
+    }
+
+    function renderPagination(pg) {
+        const list = document.getElementById('pagination-list');
+        list.innerHTML = '';
+        if(pg.total_pages <= 1) return;
+
+        for (let i = 1; i <= pg.total_pages; i++) {
+            list.innerHTML += `
+                <li class="page-item ${i == pg.current_page ? 'active' : ''}">
+                    <button class="btn btn-sm ${i == pg.current_page ? 'btn-primary' : 'btn-light'}" onclick="loadGaleri(${i})">${i}</button>
+                </li>`;
+        }
+    }
+
+    function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        reveals.forEach(el => {
+            var windowHeight = window.innerHeight;
+            var elementTop = el.getBoundingClientRect().top;
+            if (elementTop < windowHeight - 50) {
+                el.classList.add("active");
+            }
+        });
+    }
+
+    window.addEventListener("scroll", reveal);
+    window.onload = () => {
+        loadProfil();
+        loadGaleri();
+        reveal();
+    };
+</script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - Susukan Girang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --bg-body: #0f172a;
+            --hero-overlay: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.8));
+        }
+        body { 
+            background-color: var(--bg-body); 
+            background-image: radial-gradient(at 0% 0%, hsla(253,16%,15%,1) 0, transparent 50%), radial-gradient(at 50% 0%, hsla(225,39%,25%,1) 0, transparent 50%);
+            background-attachment: fixed;
+            font-family: 'Inter', sans-serif; 
+            color: #f8fafc;
+        }
+        h1, h2, h3, h4, h5, .navbar-brand { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        .navbar { 
+            background: rgba(15, 23, 42, 0.6) !important; 
+            backdrop-filter: blur(15px); 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+            margin: 15px 20px; 
+            border-radius: 20px; 
+            z-index: 1050; 
+        }
+        .navbar-brand span { 
+            background: var(--primary-gradient); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            font-weight: 800; 
+        }
+        
+        .hero-section { 
+            padding: 220px 0 250px 0; 
+            text-align: center; 
+            background: var(--hero-overlay), url('../../../public/assets/images/desa.jpg'); 
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat;
+            background-attachment: fixed; 
+            border-bottom-left-radius: 50px; 
+            border-bottom-right-radius: 50px; 
+            position: relative; 
+        }
+
+        .card-stat { background: var(--glass-bg); border-radius: 24px; padding: 25px; color: #1e293b; transition: 0.3s; height: 100%; border: 1px solid rgba(255, 255, 255, 0.2); }
+        .card-stat:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .stat-icon { width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; font-size: 1.2rem; }
+
+        .card-main { background: var(--glass-bg); border-radius: 28px; color: #1e293b; box-shadow: 0 25px 50px rgba(0,0,0,0.4); overflow: hidden; }
+        
+        .kegiatan-link { text-decoration: none !important; display: block; margin-bottom: 15px; }
+        .kegiatan-item { padding: 20px; border-radius: 20px; background: #f8fafc; border: 1px solid #f1f5f9; transition: 0.3s; }
+        .kegiatan-link:hover .kegiatan-item { border-color: #6366f1; background: #fff; transform: scale(1.02); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        
+        .date-badge { background: var(--primary-gradient); color: white; padding: 10px; border-radius: 12px; min-width: 65px; text-align: center; }
+        
+        .pagination .page-link {
+            border: none;
+            background: #f1f5f9;
+            color: #6366f1;
+            margin: 0 3px;
+            border-radius: 10px !important;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+        .pagination .page-item.active .page-link {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+        }
+
+        .gallery-item { position: relative; border-radius: 20px; overflow: hidden; height: 200px; cursor: pointer; border: 4px solid white; }
+        .gallery-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .gallery-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(transparent, rgba(15, 23, 42, 0.9)); opacity: 0; transition: 0.3s; display: flex; align-items: flex-end; padding: 15px; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-item:hover .gallery-img { transform: scale(1.1); }
+
+        .perangkat-box { background: #fff; border-radius: 15px; padding: 15px; margin-bottom: 12px; border-left: 4px solid #6366f1; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .emergency-box { background: linear-gradient(135deg, #f43f5e 0%, #fb923c 100%); border-radius: 24px; padding: 30px; color: white; text-align: center; }
+        
+        .animate-up { animation: fadeInUp 0.8s ease-out forwards; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="Home.html">
+            <img src="../../../public/assets/images/logo.png" alt="Logo" width="35" height="35" class="me-2 rounded-circle border border-light" onerror="this.src='https://ui-avatars.com/api/?name=SG&background=6366f1&color=fff'">
+            <span>SUSUKAN GIRANG</span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active fw-bold text-primary" href="Home.html">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="keluhan.html">Keluhan</a></li>
+                <li class="nav-item"><a class="nav-link" href="Informasi.html">Informasi</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<header class="hero-section animate-up">
+    <div class="container">
+        <span class="badge rounded-pill bg-primary bg-opacity-20 text-primary px-3 py-2 mb-3 fw-bold">PORTAL RESMI</span>
+        <h1 class="display-4 fw-800 text-white mb-3">Dusun Digital Mandiri</h1>
+        <p class="lead text-light opacity-90 mx-auto" style="max-width: 700px;">Pelayanan publik transparan dan inovatif untuk warga Susukan Girang.</p>
+        <div class="mt-5 d-flex justify-content-center gap-3">
+            <a href="#main-content" class="btn btn-primary rounded-pill px-5 py-3 fw-bold border-0" style="background: var(--primary-gradient);">Jelajahi <i class="fa-solid fa-chevron-down ms-2"></i></a>
+        </div>
+    </div>
+</header>
+
+<div class="container" id="main-content" style="margin-top: -100px; position: relative; z-index: 10;">
+    <div class="row g-4 mb-5 animate-up">
+        <div class="col-md-3">
+            <div class="card-stat">
+                <div class="stat-icon bg-primary bg-opacity-10 text-primary"><i class="fa-solid fa-calendar-day"></i></div>
+                <h3 class="fw-800 mb-0" id="stat-kegiatan">0</h3>
+                <small class="text-muted fw-bold">KEGIATAN</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card-stat">
+                <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="fa-solid fa-users"></i></div>
+                <h3 class="fw-800 mb-0" id="stat-penduduk">0</h3>
+                <small class="text-muted fw-bold">PENDUDUK</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card-stat">
+                <div class="stat-icon bg-warning bg-opacity-10 text-warning"><i class="fa-solid fa-house-user"></i></div>
+                <h3 class="fw-800 mb-0" id="stat-kk">0</h3>
+                <small class="text-muted fw-bold">KEPALA KELUARGA</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card-stat">
+                <div class="stat-icon bg-info bg-opacity-10 text-info"><i class="fa-solid fa-map-location-dot"></i></div>
+                <h3 class="fw-800 mb-0" id="stat-wilayah">-</h3>
+                <small class="text-muted fw-bold">WILAYAH</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-5">
+        <div class="col-lg-8 animate-up">
+            <div class="card-main p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="fw-bold mb-0 text-dark"><i class="fa-solid fa-newspaper text-primary me-2"></i>Kegiatan Terbaru</h4>
+                    <span id="label-hal-kegiatan" class="badge bg-light text-dark border px-3 py-2 rounded-pill">Memuat...</span>
+                </div>
+                <div id="kegiatan-list"></div>
+                <nav class="mt-4" id="pagination-kegiatan"></nav>
+            </div>
+
+            <div class="card-main p-4">
+                <h4 class="fw-bold mb-4 text-dark"><i class="fa-solid fa-images text-primary me-2"></i>Galeri Terbaru</h4>
+                <div class="row g-3" id="galeri-list"></div>
+                <div class="text-center mt-4">
+                    <a href="Informasi.html#galeri-section" class="btn btn-outline-primary rounded-pill px-4">Lihat Semua Galeri</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 animate-up">
+            <div class="card-main p-4 mb-4">
+                <h5 class="fw-bold mb-4 text-primary"><i class="fa-solid fa-user-shield me-2"></i>Struktur Dusun</h5>
+                <div id="perangkat-list"></div>
+            </div>
+
+            <div class="emergency-box shadow-lg">
+                <i class="fa-solid fa-circle-exclamation fa-3x mb-3 opacity-75"></i>
+                <h4 class="fw-bold">Laporan Warga</h4>
+                <p class="small opacity-90">Ada masalah lingkungan? Lapor segera melalui portal keluhan kami.</p>
+                <a href="Keluhan.html" class="btn btn-light w-100 rounded-pill fw-bold text-primary py-3 mb-3">Tulis Laporan</a>
+                <p class="small mb-1">WhatsApp Pengurus:</p>
+                <h5 class="fw-bold mb-0">0857-8047-4133</h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="text-center py-5 mt-5 border-top border-white border-opacity-10">
+    <p class="text-white-50 small">&copy; 2026 Dusun Susukan Girang • Maju Bersama Teknologi</p>
+</footer>
+
+<script>
+    const API_PATH = '../../../public/api.php';
+
+    const formatDate = (dateStr) => {
+        const d = new Date(dateStr);
+        return { 
+            day: d.getDate(), 
+            month: d.toLocaleString('id-ID', { month: 'short' }).toUpperCase() 
+        };
+    };
+
+    async function loadHomeData() {
+        try {
+            const res = await fetch(`${API_PATH}?action=get_home_data`);
+            const json = await res.json();
+            if (json.status === 'success') {
+                const s = json.data.stats;
+                document.getElementById('stat-kegiatan').innerText = s.total_kegiatan || 0;
+                document.getElementById('stat-penduduk').innerText = parseInt(s.total_penduduk || 0).toLocaleString('id-ID');
+                document.getElementById('stat-kk').innerText = s.total_kk || 0;
+                document.getElementById('stat-wilayah').innerText = `${s.total_rw || 0} RW / ${s.total_rt || 0} RT`;
+
+                document.getElementById('perangkat-list').innerHTML = json.data.perangkat.map(p => `
+                    <div class="perangkat-box">
+                        <small class="text-primary fw-bold text-uppercase" style="font-size: 0.7rem;">${p.jabatan}</small>
+                        <span class="d-block fw-bold text-dark">${p.nama}</span>
+                    </div>
+                `).join('');
+            }
+        } catch (e) { console.error("Error Home Data:", e); }
+    }
+
+    async function loadKegiatan(page = 1) {
+        try {
+            const listEl = document.getElementById('kegiatan-list');
+            listEl.style.opacity = '0.5';
+            const res = await fetch(`${API_PATH}?action=get_kegiatan&page=${page}`);
+            const json = await res.json();
+            
+            if (json.status === 'success' && json.data.length > 0) {
+                const pg = json.pagination;
+                document.getElementById('label-hal-kegiatan').innerText = `Hal ${pg.current_page} dari ${pg.total_pages}`;
+                
+                listEl.innerHTML = json.data.map(k => {
+                    const { day, month } = formatDate(k.tanggal);
+                    return `
+                        <a href="detail_kegiatan.html?id=${k.id}" class="kegiatan-link">
+                            <div class="kegiatan-item d-flex align-items-center gap-3">
+                                <div class="date-badge">
+                                    <h4 class="fw-bold mb-0">${day}</h4>
+                                    <small>${month}</small>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h6 class="fw-bold mb-1 text-dark">${k.judul}</h6>
+                                    <p class="text-muted small mb-0"><i class="fa-solid fa-location-dot me-1"></i>${k.lokasi}</p>
+                                </div>
+                                <div class="text-primary opacity-50">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </div>
+                            </div>
+                        </a>`;
+                }).join('');
+                
+                renderPagination('pagination-kegiatan', pg.current_page, pg.total_pages, 'loadKegiatan');
+            } else {
+                listEl.innerHTML = '<div class="text-center py-4 text-muted">Belum ada kegiatan terbaru.</div>';
+                document.getElementById('label-hal-kegiatan').innerText = '0 Kegiatan';
+            }
+            listEl.style.opacity = '1';
+        } catch (e) { 
+            console.error("Error Kegiatan:", e);
+            document.getElementById('kegiatan-list').innerHTML = '<div class="alert alert-danger small">Gagal memuat data kegiatan.</div>';
+        }
+    }
+
+    async function loadGaleri() {
+        try {
+            const res = await fetch(`${API_PATH}?action=get_galeri&limit=3`);
+            const json = await res.json();
+            if (json.status === 'success' && json.data.length > 0) {
+                document.getElementById('galeri-list').innerHTML = json.data.map(g => `
+                    <div class="col-md-4">
+                        <div class="gallery-item shadow-sm">
+                            <img src="../../../public/assets/images/kegiatan/${g.nama_foto}" class="gallery-img" onerror="this.src='../../../public/assets/images/desa.jpg'">
+                            <div class="gallery-overlay">
+                                <span class="text-white small fw-bold">${g.judul}</span>
+                            </div>
+                        </div>
+                    </div>`).join('');
+            } else {
+                document.getElementById('galeri-list').innerHTML = '<div class="col-12 text-center text-muted small">Belum ada foto galeri.</div>';
+            }
+        } catch (e) { console.error("Error Galeri:", e); }
+    }
+
+    function renderPagination(targetId, current, total, funcName) {
+        if (!total || total <= 1) {
+            document.getElementById(targetId).innerHTML = '';
+            return;
+        }
+        let html = '<ul class="pagination justify-content-center">';
+        html += `<li class="page-item ${current === 1 ? 'disabled' : ''}">
+                    <a class="page-link" onclick="${current > 1 ? funcName + '(' + (current - 1) + ')' : ''}" style="cursor:pointer"><i class="fa-solid fa-angle-left"></i></a>
+                 </li>`;
+        for (let i = 1; i <= total; i++) {
+            html += `<li class="page-item ${i === current ? 'active' : ''}">
+                        <a class="page-link" style="cursor:pointer" onclick="${funcName}(${i})">${i}</a>
+                    </li>`;
+        }
+        html += `<li class="page-item ${current === total ? 'disabled' : ''}">
+                    <a class="page-link" onclick="${current < total ? funcName + '(' + (current + 1) + ')' : ''}" style="cursor:pointer"><i class="fa-solid fa-angle-right"></i></a>
+                 </li>`;
+        html += '</ul>';
+        document.getElementById(targetId).innerHTML = html;
+    }
+
+    window.onload = () => {
+        loadHomeData();
+        loadKegiatan();
+        loadGaleri();
+    };
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

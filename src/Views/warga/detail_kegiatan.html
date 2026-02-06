@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Kegiatan - Susukan Girang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --bg-body: #0f172a;
+        }
+
+        body { 
+            background-color: var(--bg-body); 
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,15%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,25%,1) 0, transparent 50%);
+            background-attachment: fixed;
+            font-family: 'Inter', sans-serif; 
+            color: #f8fafc;
+            padding-top: 80px;
+        }
+
+        .article-card, .feedback-card {
+            background: #ffffff;
+            border-radius: 24px;
+            color: #1e293b;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+
+        .featured-image-container {
+            width: 100%; height: 450px; overflow: hidden;
+            background: #cbd5e1;
+        }
+
+        .featured-image { width: 100%; height: 100%; object-fit: cover; }
+
+        .content-padding { padding: 40px; }
+
+        .meta-info { display: flex; gap: 20px; margin-bottom: 25px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px; }
+
+        .meta-item { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: #64748b; }
+
+        .meta-item i { color: #6366f1; }
+
+        .btn-back {
+            background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: white;
+            border: 1px solid rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 50px;
+            text-decoration: none; transition: 0.3s; margin-bottom: 20px; display: inline-flex;
+        }
+        .btn-back:hover { background: white; color: var(--bg-body); }
+
+        .article-body { line-height: 1.8; font-size: 1.1rem; color: #334155; white-space: pre-line; }
+
+        .feedback-item {
+            background: #f8fafc; border-radius: 15px; padding: 20px; margin-bottom: 15px;
+            border-left: 4px solid #6366f1;
+        }
+
+        .btn-submit { background: var(--primary-gradient); border: none; color: white; font-weight: 600; padding: 12px; border-radius: 12px; }
+    </style>
+</head>
+<body>
+
+<div class="container mb-5">
+    <a href="Home.html" class="btn-back">
+        <i class="fa-solid fa-arrow-left me-2"></i> Kembali
+    </a>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div id="loader" class="text-center py-5">
+                <div class="spinner-border text-light" role="status"></div>
+                <p class="mt-2">Memuat detail kegiatan...</p>
+            </div>
+
+            <article class="article-card d-none" id="main-article">
+                <div class="featured-image-container">
+                    <img id="view-gambar" src="" class="featured-image" alt="Header">
+                </div>
+
+                <div class="content-padding">
+                    <h1 id="view-judul" class="fw-800 mb-3" style="color: #0f172a;">-</h1>
+
+                    <div class="meta-info">
+                        <div class="meta-item"><i class="fa-solid fa-calendar"></i> <span id="view-tanggal">-</span></div>
+                        <div class="meta-item"><i class="fa-solid fa-location-dot"></i> <span id="view-lokasi">-</span></div>
+                    </div>
+
+                    <div class="article-body" id="view-isi"></div>
+                </div>
+            </article>
+
+            <div class="feedback-card p-4 d-none" id="main-feedback">
+                <h4 class="fw-bold mb-4">Tanggapan Warga</h4>
+                <div id="feedback-list"></div>
+
+                <div class="mt-4 p-4 rounded-4" style="background: #f1f5f9;">
+                    <h5 class="fw-bold mb-3">Beri Tanggapan</h5>
+                    <form id="formFeedback">
+                        <input type="hidden" name="id_kegiatan" id="input-id-kegiatan">
+                        <div class="mb-3">
+                            <input type="text" name="nama_warga" class="form-control" placeholder="Nama Anda" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea name="isi_feedback" class="form-control" rows="3" placeholder="Tulis tanggapan Anda..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-submit w-100" id="btnKirim">Kirim Sekarang</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const API_PATH = '../../../public/api.php';
+    const ASSETS_PATH = '../../../public/assets/images/kegiatan/';
+    const urlParams = new URLSearchParams(window.location.search);
+    const idKegiatan = urlParams.get('id');
+
+    async function loadDetail() {
+        if (!idKegiatan) {
+            alert("ID Kegiatan tidak ditemukan!");
+            window.location.href = 'Home.html';
+            return;
+        }
+
+        try {
+            const res = await fetch(`${API_PATH}?action=get_detail_kegiatan&id=${idKegiatan}`);
+            const json = await res.json();
+
+            if (json.status === 'success') {
+                const k = json.data.kegiatan;
+                
+                document.getElementById('view-judul').innerText = k.judul;
+                document.getElementById('view-tanggal').innerText = k.tanggal;
+                document.getElementById('view-lokasi').innerText = k.lokasi;
+                document.getElementById('view-isi').innerText = k.isi;
+                document.getElementById('input-id-kegiatan').value = k.id;
+                
+                if(k.gambar) {
+                    document.getElementById('view-gambar').src = ASSETS_PATH + k.gambar;
+                } else {
+                    document.getElementById('view-gambar').src = '../../../public/assets/images/desa.jpg';
+                }
+
+                const fList = document.getElementById('feedback-list');
+                if (json.data.feedback.length > 0) {
+                    fList.innerHTML = json.data.feedback.map(f => `
+                        <div class="feedback-item">
+                            <div class="fw-bold text-dark">${f.nama_warga}</div>
+                            <div class="text-secondary small mb-2">${f.tanggal_kirim}</div>
+                            <p class="mb-0">${f.isi_feedback}</p>
+                        </div>
+                    `).join('');
+                } else {
+                    fList.innerHTML = '<p class="text-muted">Belum ada tanggapan.</p>';
+                }
+
+                document.getElementById('loader').classList.add('d-none');
+                document.getElementById('main-article').classList.remove('d-none');
+                document.getElementById('main-feedback').classList.remove('d-none');
+            }
+        } catch (e) {
+            console.error(e);
+            document.getElementById('loader').innerHTML = '<div class="alert alert-danger">Gagal memuat data.</div>';
+        }
+    }
+
+    document.getElementById('formFeedback').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('btnKirim');
+        btn.disabled = true;
+
+        try {
+            const res = await fetch(`${API_PATH}?action=save_feedback`, {
+                method: 'POST',
+                body: new FormData(e.target)
+            });
+            const json = await res.json();
+            if (json.status === 'success') {
+                alert('Tanggapan terkirim!');
+                location.reload();
+            }
+        } catch (e) {
+            alert('Gagal mengirim tanggapan.');
+        } finally {
+            btn.disabled = false;
+        }
+    });
+
+    window.onload = loadDetail;
+</script>
+</body>
+</html>
